@@ -38,3 +38,80 @@ Run the backend:
 Run tests:
 
     python -m pytest -v
+## Current Development Status
+
+QueryPilot is currently under active development.
+
+### Completed Milestones
+
+- FastAPI application setup
+- Root and health check endpoints
+- SQLite relational database design
+- Centralized database configuration
+- Database connection and transaction management
+- Database initialization and synthetic data seeding
+- Business SQL query verification
+- Automated database testing
+
+### Database Architecture
+
+QueryPilot uses a local SQLite database consisting of four interconnected tables:
+
+| Table | Description |
+|---|---|
+| `customers` | Synthetic customer information |
+| `products` | Product catalog and inventory |
+| `orders` | Customer orders and their statuses |
+| `order_items` | Individual purchased products and historical prices |
+
+### Synthetic Dataset
+
+- 100 synthetic customers
+- 12 products across 3 categories
+- 500 orders
+- Randomly generated order items
+
+All database records are synthetic. No real customer information is used.
+
+Monetary values are stored as integers in paise to avoid floating-point precision issues.
+
+### Database Setup
+
+Initialize the database:
+
+```bash
+python -m app.database.init_db
+```
+
+Populate the database with synthetic data:
+
+```bash
+python -m app.database.seed
+```
+
+Execute reference business queries:
+
+```bash
+python -m app.database.verify_queries
+```
+
+### Running Tests
+
+Run all automated tests:
+
+```bash
+python -m pytest -v
+```
+
+### Security and Privacy
+
+- Generated database files are excluded from version control.
+- Synthetic data is used for development and testing.
+- Parameterized SQL statements are used for data insertion.
+- Foreign key constraints are enforced.
+- Automated tests use isolated temporary databases.
+- No paid external APIs are currently required.
+
+### Upcoming Milestone
+
+Database schema introspection, followed by local LLM integration, SQL generation, SQL validation and safe read-only query execution.
