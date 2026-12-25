@@ -115,3 +115,22 @@ python -m pytest -v
 ### Upcoming Milestone
 
 Database schema introspection, followed by local LLM integration, SQL generation, SQL validation and safe read-only query execution.
+
+### Database Schema Introspection
+
+QueryPilot dynamically discovers approved database
+tables, columns, data types, primary keys and
+foreign key relationships.
+
+The extracted metadata is represented using
+Pydantic models and serialized into JSON for
+future LLM integration.
+
+Security measures include read-only database
+access and table allowlisting.
+
+Run schema introspection:
+
+```bash
+python -m app.services.schema_service
+```
