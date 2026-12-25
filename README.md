@@ -152,3 +152,31 @@ Test local LLM connectivity:
 ```bash
 python -m app.services.llm_client
 ```
+
+### Natural Language to SQL Generation
+
+QueryPilot uses schema-aware prompting and a
+locally hosted Llama 3.2 model to convert natural
+language business questions into SQLite queries.
+
+The generation pipeline includes:
+
+- Dynamic database schema retrieval
+- Few-shot prompting
+- Business rule grounding
+- Natural language input validation
+- SQL response processing
+- Automated tests using mocked LLM responses
+
+Test SQL generation:
+
+```bash
+python -m app.services.sql_generator
+```
+
+Generated SQL is currently returned as an
+unvalidated candidate and is not automatically
+executed against the database.
+
+SQL validation and safe query execution will
+be implemented in subsequent milestones.
