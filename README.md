@@ -258,3 +258,29 @@ Open http://127.0.0.1:8501 in your browser.
 
 The application uses local inference and
 read-only database access.
+
+## SQL Assistant
+
+QueryPilot provides two operating modes:
+
+### Database Analytics
+
+- Natural language questions against a SQLite database.
+- Schema-aware SQL generation.
+- SQL validation and read-only execution.
+- Tabular results and interactive visualizations.
+
+### SQL Assistant
+
+- General-purpose natural language to SQL generation.
+- No database connection required.
+- Supports MySQL, PostgreSQL and SQLite.
+- Useful for SQL learning, interview preparation and practice.
+- Generated SQL is displayed without being executed.
+
+### Limitations
+
+- LLM-generated SQL may contain logical or syntactical errors.
+- SQL Assistant examples should be reviewed before use.
+- Database Analytics is limited to the built-in dataset.
+- Model accuracy depends on the complexity of the question.

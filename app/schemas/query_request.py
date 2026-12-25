@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import (
     BaseModel,
@@ -25,3 +25,19 @@ class QueryRequest(BaseModel):
 class ErrorResponse(BaseModel):
 
     detail: str
+
+SQLDialect = Literal[
+    "mysql",
+    "postgresql",
+    "sqlite"
+]
+
+
+class SQLAssistantRequest(QueryRequest):
+
+    dialect: SQLDialect = "mysql"
+
+
+class SQLAssistantResponse(BaseModel):
+
+    sql: str

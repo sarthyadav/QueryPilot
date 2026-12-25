@@ -4,6 +4,7 @@ import streamlit as st
 
 from frontend.api_client import (
     query_backend,
+    query_sql_assistant,
     FrontendAPIError
 )
 
@@ -14,7 +15,101 @@ st.set_page_config(
     layout="wide"
 )
 
+mode = st.sidebar.radio(
+    "Application mode",
+    [
+        "Database Analytics",
+        "SQL Assistant"
+    ]
+)
 
+
+if mode == "SQL Assistant":
+
+    st.title("QueryPilot — SQL Assistant")
+
+    st.caption(
+        "Generate SQL queries for learning, "
+        "development and interview preparation."
+    )
+
+    st.sidebar.info(
+        "This mode generates SQL examples "
+        "without connecting to a database."
+    )
+
+    with st.sidebar:
+
+        st.subheader("Example questions")
+
+        st.markdown("""
+        - Find the fifth-highest salary.
+        - Find duplicate employee records.
+        - Explain INNER JOIN with an example.
+        - Find employees earning above average.
+        - Write a query using window functions.
+        """)
+
+    with st.form("sql_assistant_form"):
+
+        dialect = st.selectbox(
+            "SQL dialect",
+            ["MySQL", "PostgreSQL", "SQLite"]
+        )
+
+        question = st.text_area(
+            "Enter your SQL question",
+            placeholder=(
+                "Write an SQL query to find "
+                "the fifth-highest-paid employee."
+            ),
+            max_chars=1000,
+            height=140
+        )
+
+        submitted = st.form_submit_button(
+            "Generate SQL",
+            type="primary"
+        )
+
+    if submitted:
+
+        if not question.strip():
+
+            st.warning("Please enter a question.")
+
+        else:
+
+            with st.spinner("Generating SQL example..."):
+
+                try:
+
+                    sql = query_sql_assistant(
+                        question,
+                        dialect.lower()
+                    )
+
+                    st.subheader("Generated SQL")
+
+                    st.code(
+                        sql,
+                        language="sql"
+                    )
+
+                    st.info(
+                        "This SQL is an educational example. "
+                        "It has not been validated against "
+                        "or executed on a database."
+                    )
+
+                except (
+                    ValueError,
+                    FrontendAPIError
+                ) as exc:
+
+                    st.error(str(exc))
+
+    st.stop()
 def unique_columns(columns):
 
     result = []
