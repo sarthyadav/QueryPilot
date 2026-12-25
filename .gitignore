@@ -38,3 +38,4 @@ models/
 build/
 dist/
 *.egg-info/
+.streamlit/secrets.toml

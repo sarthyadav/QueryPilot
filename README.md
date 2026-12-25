@@ -226,3 +226,35 @@ Run the end-to-end natural language query pipeline:
 ```bash
 python -m app.services.query_executor
 ```
+
+### Interactive Frontend
+
+QueryPilot provides a Streamlit-based dashboard
+for querying synthetic business data using
+natural language.
+
+Features include:
+
+- Natural language question input
+- Generated SQL inspection
+- Interactive results tables
+- Bar and line chart visualization
+- Result truncation notifications
+- User-friendly error handling
+
+Start the FastAPI backend:
+
+```bash
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+In a separate terminal, start the frontend:
+
+```bash
+python -m streamlit run frontend/dashboard.py
+```
+
+Open http://127.0.0.1:8501 in your browser.
+
+The application uses local inference and
+read-only database access.
