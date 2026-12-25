@@ -116,6 +116,7 @@ python -m pytest -v
 
 Database schema introspection, followed by local LLM integration, SQL generation, SQL validation and safe read-only query execution.
 
+
 ### Database Schema Introspection
 
 QueryPilot dynamically discovers approved database
@@ -133,4 +134,21 @@ Run schema introspection:
 
 ```bash
 python -m app.services.schema_service
+```
+
+### Local LLM Integration
+
+QueryPilot communicates with a locally hosted
+Llama 3.2 model through Ollama's REST API.
+
+The LLM client uses HTTPX and supports centralized
+configuration, system prompts, inference parameters,
+timeouts and structured error handling.
+
+No paid external AI APIs are required.
+
+Test local LLM connectivity:
+
+```bash
+python -m app.services.llm_client
 ```
