@@ -204,3 +204,25 @@ Test the generation and validation pipeline:
 ```bash
 python -m app.services.sql_validator
 ```
+
+### Safe Read-Only SQL Execution
+
+QueryPilot executes validated SQL through a
+dedicated read-only SQLite connection.
+
+The execution service includes:
+
+- Database-level authorization
+- Approved table and column allowlisting
+- SQL function restrictions
+- Query execution interruption
+- Resource limits
+- Result truncation
+- Structured query results
+- Sanitized error handling
+
+Run the end-to-end natural language query pipeline:
+
+```bash
+python -m app.services.query_executor
+```
