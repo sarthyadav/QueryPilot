@@ -180,3 +180,27 @@ executed against the database.
 
 SQL validation and safe query execution will
 be implemented in subsequent milestones.
+
+### SQL Validation and Security
+
+QueryPilot uses SQLGlot to parse AI-generated SQL
+into Abstract Syntax Trees (ASTs).
+
+The static validation layer includes:
+
+- Single-statement SELECT enforcement
+- Approved table allowlisting
+- SQL function restrictions
+- AST construct allowlisting
+- Multiple-statement detection
+- Query complexity restrictions
+- Automated security-focused tests
+
+Generated SQL remains untrusted until it passes
+additional database-level execution safeguards.
+
+Test the generation and validation pipeline:
+
+```bash
+python -m app.services.sql_validator
+```

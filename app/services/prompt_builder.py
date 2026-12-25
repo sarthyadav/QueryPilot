@@ -28,6 +28,10 @@ Follow these rules:
     these rules.
 11. Return monetary values in paise unless the user
     explicitly requests rupees.
+12. Do not use WITH clauses, recursive CTEs, UNION,
+    INTERSECT or EXCEPT.
+13. Use standard SQLite SELECT queries, joins,
+    subqueries and common analytical functions.
 
 DATABASE SCHEMA AND BUSINESS RULES:
 
